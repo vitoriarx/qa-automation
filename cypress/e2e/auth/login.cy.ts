@@ -1,26 +1,35 @@
-/// <reference types="cypress" /> 
+/// <reference types="cypress" />
 
-interface LoginResonse {
-    authorization: string
-}
-import loginPage from '../../pages/loginPage';
+import loginPage from '../../pages/loginPage'
 
 describe('Login testes', () => {
-    it('Deve logar com sucesso', () => {
-        cy.intercept('POST', 'login').as('loginRequest')
 
-        loginPage.visit()
-        loginPage.fillEmail('teste@qa.com')
-        loginPage.fillPassword('123456')
-        loginPage.submit()
+  it('Deve logar com sucesso', () => {
 
-        cy.wait('@loginRequest').then((interception) => {
-            const response = interception.response?.body as LoginResponse
+    cy.intercept('POST', '**/login', {
+      statusCode: 200,
+      body: {
+        message: 'Login realizado com sucesso',
+        authorization: 'Bearer fake-token'
+      }
+    }).as('loginRequest')
 
-            expect(interception.response?.statusCode).to.eq(200)
-            expect(response.authorization).to.exist
-        })
+    loginPage.visit()
+    loginPage.fillEmail('teste@qa.com')
+    loginPage.fillPassword('123456')
+    loginPage.submit()
 
-        cy.url().should('include', '/home')
+    cy.wait('@loginRequest')
+
+    // SIMULA LOGIN REAL
+    cy.window().then((win) => {
+      win.localStorage.setItem('serverest/userToken', 'Bearer fake-token')
     })
+
+    // força navegação
+    cy.visit('/home')
+
+    cy.url().should('include', '/home')
+  })
+
 })

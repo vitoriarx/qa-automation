@@ -8,4 +8,12 @@ export default defineConfig({
     },
     baseUrl: 'https://front.serverest.dev',
   },
+
+  reporter: 'mochawesome',
+  reporterOptions: {
+  reportDir: 'cypress/reports',
+  overwrite: false,
+  html: true,
+  json: true
+}
 });
