@@ -1,0 +1,162 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 4,
+    "passes": 4,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-05-04T17:12:25.796Z",
+    "end": "2026-05-04T17:12:37.844Z",
+    "duration": 12048,
+    "testsRegistered": 4,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "ff9278dc-05f5-42b1-8efd-db11bb7f273a",
+      "title": "",
+      "fullFile": "cypress\\e2e\\auth\\login.cy.ts",
+      "file": "cypress\\e2e\\auth\\login.cy.ts",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "3d83562b-bdb2-4b1c-8213-24ce229d9152",
+          "title": "Login",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Deve logar com sucesso via UI",
+              "fullTitle": "Login Deve logar com sucesso via UI",
+              "timedOut": null,
+              "duration": 5961,
+              "state": "passed",
+              "speed": "medium",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.intercept('POST', '**/login', {\n    statusCode: 200,\n    body: {\n        message: 'Login realizado com sucesso',\n        authorization: 'Bearer fake-token'\n    }\n}).as('loginRequest');\n_pages_loginPage__WEBPACK_IMPORTED_MODULE_0__[\"default\"].fillEmail('teste@qa.com');\n_pages_loginPage__WEBPACK_IMPORTED_MODULE_0__[\"default\"].fillPassword('123456');\n_pages_loginPage__WEBPACK_IMPORTED_MODULE_0__[\"default\"].submit();\ncy.wait('@loginRequest');\ncy.window().then((win) => {\n    win.localStorage.setItem('serverest/userToken', 'Bearer fake-token');\n});\ncy.visit('/home');\ncy.url().should('include', '/home');",
+              "err": {},
+              "uuid": "8e4820a0-d122-4ac4-8de9-ef38830d869a",
+              "parentUUID": "3d83562b-bdb2-4b1c-8213-24ce229d9152",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Deve exibir erro ao usar credenciais inválidas",
+              "fullTitle": "Login Deve exibir erro ao usar credenciais inválidas",
+              "timedOut": null,
+              "duration": 1462,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.intercept('POST', '**/login', {\n    statusCode: 401,\n    body: {\n        message: 'Email e/ou senha inválidos'\n    }\n}).as('loginRequest');\n_pages_loginPage__WEBPACK_IMPORTED_MODULE_0__[\"default\"].fillEmail('errado@qa.com');\n_pages_loginPage__WEBPACK_IMPORTED_MODULE_0__[\"default\"].fillPassword('senhaerrada');\n_pages_loginPage__WEBPACK_IMPORTED_MODULE_0__[\"default\"].submit();\ncy.wait('@loginRequest');\ncy.contains('Email e/ou senha inválidos').should('be.visible');",
+              "err": {},
+              "uuid": "079e0e18-2b65-4d41-afb3-6b732076aba4",
+              "parentUUID": "3d83562b-bdb2-4b1c-8213-24ce229d9152",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Deve validar campos obrigatórios",
+              "fullTitle": "Login Deve validar campos obrigatórios",
+              "timedOut": null,
+              "duration": 1830,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "_pages_loginPage__WEBPACK_IMPORTED_MODULE_0__[\"default\"].submit();\ncy.contains('Email é obrigatório').should('be.visible');\ncy.contains('Password é obrigatório').should('be.visible');",
+              "err": {},
+              "uuid": "744b0136-3431-4522-bc31-3c86eba1d07a",
+              "parentUUID": "3d83562b-bdb2-4b1c-8213-24ce229d9152",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Deve acessar a home com usuário autenticado",
+              "fullTitle": "Login Deve acessar a home com usuário autenticado",
+              "timedOut": null,
+              "duration": 2554,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.login(); // precisa estar CORRETO no commands.ts\ncy.visit('/home');\ncy.url().should('include', '/home');",
+              "err": {},
+              "uuid": "3bb78bec-0424-41c7-83eb-41ee1bc6b68f",
+              "parentUUID": "3d83562b-bdb2-4b1c-8213-24ce229d9152",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "8e4820a0-d122-4ac4-8de9-ef38830d869a",
+            "079e0e18-2b65-4d41-afb3-6b732076aba4",
+            "744b0136-3431-4522-bc31-3c86eba1d07a",
+            "3bb78bec-0424-41c7-83eb-41ee1bc6b68f"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 11807,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}

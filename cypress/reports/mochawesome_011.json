@@ -1,0 +1,143 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 3,
+    "passes": 3,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-05-04T17:09:21.054Z",
+    "end": "2026-05-04T17:09:27.649Z",
+    "duration": 6595,
+    "testsRegistered": 3,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "00ea1566-74e0-4d14-b325-5db3c0ea1341",
+      "title": "",
+      "fullFile": "cypress\\e2e\\auth\\register.cy.ts",
+      "file": "cypress\\e2e\\auth\\register.cy.ts",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "af1304d1-b10d-4086-af4f-b979c0e04134",
+          "title": "Cadastro de usuário",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Deve cadastrar um usuário com sucesso",
+              "fullTitle": "Cadastro de usuário Deve cadastrar um usuário com sucesso",
+              "timedOut": null,
+              "duration": 3415,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const name = _faker_js_faker__WEBPACK_IMPORTED_MODULE_1__.a.person.fullName();\nconst email = _faker_js_faker__WEBPACK_IMPORTED_MODULE_1__.a.internet.email();\nconst password = '123456';\n_pages_registerPage__WEBPACK_IMPORTED_MODULE_0__[\"default\"].visit();\n_pages_registerPage__WEBPACK_IMPORTED_MODULE_0__[\"default\"].fillName(name);\n_pages_registerPage__WEBPACK_IMPORTED_MODULE_0__[\"default\"].fillEmail(email);\n_pages_registerPage__WEBPACK_IMPORTED_MODULE_0__[\"default\"].fillPassword(password);\n_pages_registerPage__WEBPACK_IMPORTED_MODULE_0__[\"default\"].submit();\ncy.contains('Cadastro realizado com sucesso').should('be.visible');",
+              "err": {},
+              "uuid": "8e01edc8-e695-4dee-9247-6d04466f69d0",
+              "parentUUID": "af1304d1-b10d-4086-af4f-b979c0e04134",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Deve validar campos obrigatórios",
+              "fullTitle": "Cadastro de usuário Deve validar campos obrigatórios",
+              "timedOut": null,
+              "duration": 1001,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "_pages_registerPage__WEBPACK_IMPORTED_MODULE_0__[\"default\"].visit();\n_pages_registerPage__WEBPACK_IMPORTED_MODULE_0__[\"default\"].submit();\ncy.contains('Nome é obrigatório').should('be.visible');\ncy.contains('Email é obrigatório').should('be.visible');\ncy.contains('Password é obrigatório').should('be.visible');",
+              "err": {},
+              "uuid": "5ed208b3-5391-409a-8e43-e583fde51ceb",
+              "parentUUID": "af1304d1-b10d-4086-af4f-b979c0e04134",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Deve exibir erro para email duplicado",
+              "fullTitle": "Cadastro de usuário Deve exibir erro para email duplicado",
+              "timedOut": null,
+              "duration": 2083,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const user = {\n    name: _faker_js_faker__WEBPACK_IMPORTED_MODULE_1__.a.person.fullName(),\n    email: _faker_js_faker__WEBPACK_IMPORTED_MODULE_1__.a.internet.email(),\n    password: '123456'\n};\n// 🔥 cria o usuário primeiro\ncy.request({\n    method: 'POST',\n    url: 'https://serverest.dev/usuarios',\n    body: {\n        nome: user.name,\n        email: user.email,\n        password: user.password,\n        administrador: 'false'\n    }\n});\n// 🔥 tenta cadastrar novamente com o MESMO email\n_pages_registerPage__WEBPACK_IMPORTED_MODULE_0__[\"default\"].visit();\n_pages_registerPage__WEBPACK_IMPORTED_MODULE_0__[\"default\"].fillName(user.name);\n_pages_registerPage__WEBPACK_IMPORTED_MODULE_0__[\"default\"].fillEmail(user.email);\n_pages_registerPage__WEBPACK_IMPORTED_MODULE_0__[\"default\"].fillPassword(user.password);\n_pages_registerPage__WEBPACK_IMPORTED_MODULE_0__[\"default\"].submit();\ncy.contains('Este email já está sendo usado').should('be.visible');",
+              "err": {},
+              "uuid": "0f9ec65b-3f95-475c-ae1b-ab775c63e37a",
+              "parentUUID": "af1304d1-b10d-4086-af4f-b979c0e04134",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "8e01edc8-e695-4dee-9247-6d04466f69d0",
+            "5ed208b3-5391-409a-8e43-e583fde51ceb",
+            "0f9ec65b-3f95-475c-ae1b-ab775c63e37a"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 6499,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}

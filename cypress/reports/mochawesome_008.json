@@ -1,0 +1,167 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 4,
+    "passes": 3,
+    "pending": 0,
+    "failures": 1,
+    "start": "2026-04-26T14:48:18.466Z",
+    "end": "2026-04-26T14:48:29.929Z",
+    "duration": 11463,
+    "testsRegistered": 4,
+    "passPercent": 75,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "28b0fd2f-9dad-4347-a4ef-5dfd48610554",
+      "title": "",
+      "fullFile": "cypress\\e2e\\auth\\login.cy.ts",
+      "file": "cypress\\e2e\\auth\\login.cy.ts",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "8bf925ff-10d1-4c27-a70a-b66d6e35868f",
+          "title": "Login",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Deve logar com sucesso via UI",
+              "fullTitle": "Login Deve logar com sucesso via UI",
+              "timedOut": null,
+              "duration": 7392,
+              "state": "passed",
+              "speed": "medium",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.intercept('POST', '**/login', {\n    statusCode: 200,\n    body: {\n        message: 'Login realizado com sucesso',\n        authorization: 'Bearer fake-token'\n    }\n}).as('loginRequest');\n_pages_loginPage__WEBPACK_IMPORTED_MODULE_0__[\"default\"].visit();\n_pages_loginPage__WEBPACK_IMPORTED_MODULE_0__[\"default\"].fillEmail('teste@qa.com');\n_pages_loginPage__WEBPACK_IMPORTED_MODULE_0__[\"default\"].fillPassword('123456');\n_pages_loginPage__WEBPACK_IMPORTED_MODULE_0__[\"default\"].submit();\ncy.wait('@loginRequest');\n// simula autenticação no front\ncy.window().then((win) => {\n    win.localStorage.setItem('serverest/userToken', 'Bearer fake-token');\n});\ncy.visit('/home');\ncy.url().should('include', '/home');",
+              "err": {},
+              "uuid": "f66fc455-72e0-4438-9fee-a10f2b7bd2cc",
+              "parentUUID": "8bf925ff-10d1-4c27-a70a-b66d6e35868f",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Deve exibir erro ao usar credenciais inválidas",
+              "fullTitle": "Login Deve exibir erro ao usar credenciais inválidas",
+              "timedOut": null,
+              "duration": 1764,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.intercept('POST', '**/login', {\n    statusCode: 401,\n    body: {\n        message: 'Email e/ou senha inválidos'\n    }\n}).as('loginRequest');\n_pages_loginPage__WEBPACK_IMPORTED_MODULE_0__[\"default\"].visit();\n_pages_loginPage__WEBPACK_IMPORTED_MODULE_0__[\"default\"].fillEmail('errado@qa.com');\n_pages_loginPage__WEBPACK_IMPORTED_MODULE_0__[\"default\"].fillPassword('senhaerrada');\n_pages_loginPage__WEBPACK_IMPORTED_MODULE_0__[\"default\"].submit();\ncy.wait('@loginRequest');\ncy.contains('Email e/ou senha inválidos').should('be.visible');",
+              "err": {},
+              "uuid": "ebc4fa5c-840f-4112-83a6-5db13f8e9bce",
+              "parentUUID": "8bf925ff-10d1-4c27-a70a-b66d6e35868f",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Deve validar campos obrigatórios",
+              "fullTitle": "Login Deve validar campos obrigatórios",
+              "timedOut": null,
+              "duration": 1394,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "_pages_loginPage__WEBPACK_IMPORTED_MODULE_0__[\"default\"].visit();\n_pages_loginPage__WEBPACK_IMPORTED_MODULE_0__[\"default\"].submit();\ncy.contains('Email é obrigatório').should('be.visible');\ncy.contains('Password é obrigatório').should('be.visible');",
+              "err": {},
+              "uuid": "c89697e2-268d-4cd1-bf5c-c0d0d469b08e",
+              "parentUUID": "8bf925ff-10d1-4c27-a70a-b66d6e35868f",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Deve acessar a home com usuário autenticado",
+              "fullTitle": "Login Deve acessar a home com usuário autenticado",
+              "timedOut": null,
+              "duration": 557,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "cy.login();\ncy.visit('/home');\ncy.url().should('include', '/home');",
+              "err": {
+                "message": "CypressError: `cy.request()` failed on:\n\nhttps://serverest.dev/login\n\nThe response we received from your web server was:\n\n  > 401: Unauthorized\n\nThis was considered a failure because the status code was not `2xx` or `3xx`.\n\nIf you do not want status codes to cause failures pass the option: `failOnStatusCode: false`\n\n-----------------------------------------------------------\n\nThe request we sent was:\n\nMethod: POST\nURL: https://serverest.dev/login\nHeaders: {\n  \"Connection\": \"keep-alive\",\n  \"user-agent\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Cypress/15.14.1 Chrome/138.0.7204.251 Electron/37.6.0 Safari/537.36\",\n  \"accept\": \"*/*\",\n  \"accept-encoding\": \"gzip, deflate\",\n  \"content-type\": \"application/json\",\n  \"content-length\": 44\n}\nBody: {\"email\":\"teste@qa.com\",\"password\":\"123456\"}\n\n-----------------------------------------------------------\n\nThe response we got was:\n\nStatus: 401 - Unauthorized\nHeaders: {\n  \"access-control-allow-origin\": \"*\",\n  \"x-dns-prefetch-control\": \"off\",\n  \"x-frame-options\": \"SAMEORIGIN\",\n  \"strict-transport-security\": \"max-age=15552000; includeSubDomains\",\n  \"x-download-options\": \"noopen\",\n  \"x-content-type-options\": \"nosniff\",\n  \"x-xss-protection\": \"1; mode=block\",\n  \"content-type\": \"application/json; charset=utf-8\",\n  \"x-cloud-trace-context\": \"d8ad34d12ab25f9f1de0453f57d7e473\",\n  \"date\": \"Sun, 26 Apr 2026 14:48:29 GMT\",\n  \"server\": \"Google Frontend\",\n  \"content-length\": \"48\"\n}\nBody: {\n  \"message\": \"Email e/ou senha inválidos\"\n}\n\n\nhttps://on.cypress.io/request",
+                "estack": "CypressError: `cy.request()` failed on:\n\nhttps://serverest.dev/login\n\nThe response we received from your web server was:\n\n  > 401: Unauthorized\n\nThis was considered a failure because the status code was not `2xx` or `3xx`.\n\nIf you do not want status codes to cause failures pass the option: `failOnStatusCode: false`\n\n-----------------------------------------------------------\n\nThe request we sent was:\n\nMethod: POST\nURL: https://serverest.dev/login\nHeaders: {\n  \"Connection\": \"keep-alive\",\n  \"user-agent\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Cypress/15.14.1 Chrome/138.0.7204.251 Electron/37.6.0 Safari/537.36\",\n  \"accept\": \"*/*\",\n  \"accept-encoding\": \"gzip, deflate\",\n  \"content-type\": \"application/json\",\n  \"content-length\": 44\n}\nBody: {\"email\":\"teste@qa.com\",\"password\":\"123456\"}\n\n-----------------------------------------------------------\n\nThe response we got was:\n\nStatus: 401 - Unauthorized\nHeaders: {\n  \"access-control-allow-origin\": \"*\",\n  \"x-dns-prefetch-control\": \"off\",\n  \"x-frame-options\": \"SAMEORIGIN\",\n  \"strict-transport-security\": \"max-age=15552000; includeSubDomains\",\n  \"x-download-options\": \"noopen\",\n  \"x-content-type-options\": \"nosniff\",\n  \"x-xss-protection\": \"1; mode=block\",\n  \"content-type\": \"application/json; charset=utf-8\",\n  \"x-cloud-trace-context\": \"d8ad34d12ab25f9f1de0453f57d7e473\",\n  \"date\": \"Sun, 26 Apr 2026 14:48:29 GMT\",\n  \"server\": \"Google Frontend\",\n  \"content-length\": \"48\"\n}\nBody: {\n  \"message\": \"Email e/ou senha inválidos\"\n}\n\n\nhttps://on.cypress.io/request\n    at <unknown> (https://front.serverest.dev/__cypress/runner/cypress_runner.js:136440:72)\n    at tryCatcher (https://front.serverest.dev/__cypress/runner/cypress_runner.js:1777:23)\n    at Promise._settlePromiseFromHandler (https://front.serverest.dev/__cypress/runner/cypress_runner.js:1489:31)\n    at Promise._settlePromise (https://front.serverest.dev/__cypress/runner/cypress_runner.js:1546:18)\n    at Promise._settlePromise0 (https://front.serverest.dev/__cypress/runner/cypress_runner.js:1591:10)\n    at Promise._settlePromises (https://front.serverest.dev/__cypress/runner/cypress_runner.js:1671:18)\n    at _drainQueueStep (https://front.serverest.dev/__cypress/runner/cypress_runner.js:2377:12)\n    at _drainQueue (https://front.serverest.dev/__cypress/runner/cypress_runner.js:2370:9)\n    at Async._drainQueues (https://front.serverest.dev/__cypress/runner/cypress_runner.js:2386:5)\n    at Async.drainQueues (https://front.serverest.dev/__cypress/runner/cypress_runner.js:2256:14)\nFrom Your Spec Code:\n    at Context.eval (webpack://qa-automation/./cypress/support/commands.ts:4:5)\n    at wrapped (https://front.serverest.dev/__cypress/runner/cypress_runner.js:146322:43)",
+                "diff": null
+              },
+              "uuid": "2fdf4e7f-c80a-41d7-9260-4a4d39441a0d",
+              "parentUUID": "8bf925ff-10d1-4c27-a70a-b66d6e35868f",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "f66fc455-72e0-4438-9fee-a10f2b7bd2cc",
+            "ebc4fa5c-840f-4112-83a6-5db13f8e9bce",
+            "c89697e2-268d-4cd1-bf5c-c0d0d469b08e"
+          ],
+          "failures": [
+            "2fdf4e7f-c80a-41d7-9260-4a4d39441a0d"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 11107,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}
